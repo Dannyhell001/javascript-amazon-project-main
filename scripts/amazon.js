@@ -1,4 +1,4 @@
-import {cart} from '../data/cart.js';
+import {cart, addtocart} from '../data/cart.js';
 import {products} from '../data/products.js';
 
 let productHTML = '';
@@ -57,24 +57,16 @@ products.forEach((products) => {
 document.querySelector('.js-product-grid').innerHTML = productHTML;
 
 
-function addtocart(eachProductid){
-   let matchingItem = '';
+  function updateCartQuantity(){
+    let cartQuantity = 0;
 
-  cart.forEach((item) => {
-    if(eachProductid === item.nameofproductid){
-      matchingItem = item;
-    }
-  });
-  if(matchingItem){
-    matchingItem.quantity ++;
-  } else {
-     cart.push({
-    nameofproductid: eachProductid,
-    quantity: 1
-  });
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity
+    document.querySelector('.cart-quantity').innerHTML = cartQuantity
+     console.log(cartQuantity)
+  }) 
+  
   }
-}
-
 
 document.querySelectorAll('.js-add-to-cart').forEach((button)=> {
   button.addEventListener('click', () => {
@@ -82,15 +74,9 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=> {
   const eachProductid = button.dataset.productId  //productName is actually the class of the button converted camel case initially data-product-id from kerbeb case
 
   //to increase the product in the cart
+
+ 
  addtocart(eachProductid);
-  let cartQuantity = 0;
-
-  cart.forEach((item) => {
-    cartQuantity += item.quantity
-    document.querySelector('.cart-quantity').innerHTML = cartQuantity
-  }) 
-
-
-  console.log(cart)
+  updateCartQuantity();
   });
 })
