@@ -1,3 +1,5 @@
+import {cart} from '../data/cart.js';
+
 let productHTML = '';
 
 products.forEach((products) => {
@@ -74,6 +76,14 @@ document.querySelectorAll('.js-add-to-cart').forEach((button)=> {
     quantity: 1
   })
   }
+
+  let c
+
+  cart.forEach((item) => {
+
+  })
+
+
   console.log(cart)
   });
 })
