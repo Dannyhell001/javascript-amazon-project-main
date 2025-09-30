@@ -45,10 +45,35 @@ products.forEach((products) => {
                 Added
               </div>
 
-              <button class="add-to-cart-button button-primary">
+              <button class="add-to-cart-button button-primary js-add-to-cart" data-product-id="${products.id}"> 
                 Add to Cart
               </button>
             </div>`
- 
+ //included the data atrribute product.name so that we can know which product we are adding to our cart
 }) ;
 document.querySelector('.js-product-grid').innerHTML = productHTML;
+
+document.querySelectorAll('.js-add-to-cart').forEach((button)=> {
+  button.addEventListener('click', () => {
+   // if you console.log(button.dataset) and click on each button it wll show the product name of each product in the console
+  const eachProductid = button.dataset.productId  //productName is actually the class of the button converted camel case initially data-product-id from kerbeb case
+
+  //to increase the product in the cart
+  let matchingItem = '';
+
+  cart.forEach((item) => {
+    if(eachProductid === item.nameofproductid){
+      matchingItem = item;
+    }
+  });
+  if(matchingItem){
+    matchingItem.quantity++
+  } else {
+     cart.push({
+    nameofproductid: eachProductid,
+    quantity: 1
+  })
+  }
+  console.log(cart)
+  });
+})
