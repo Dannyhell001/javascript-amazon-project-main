@@ -1,3 +1,5 @@
+//we simply created the array here and generated the html code on the other code...and used the forEach looping through each items
+
 const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
