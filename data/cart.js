@@ -37,4 +37,17 @@ export function addtocart(Productid){
   );
   }
 }
-// so technically what we did iin this last bloc of code is that we made sure that if the product hasnt been matched inside the cart we added plus one each time
+// so technically what we did iin this last bloc of code is that we made sure that if the product has'nt been matched inside the cart we added plus one each time
+
+export function removeFromCart(productId){
+  const newCart = [];
+
+  cart.forEach((cartItem) => {
+    if (cartItem.productid !== productId){
+      newCart.push(cartItem)
+    }
+  });
+
+  cart = newCart;
+
+}
