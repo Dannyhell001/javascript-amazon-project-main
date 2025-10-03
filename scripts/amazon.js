@@ -1,4 +1,4 @@
-import {cart, addtocart} from '../data/cart.js';
+import {cart, addtocart} from '../data/cart.js'; //imported the cart arr and the addtocart() function
 import {products} from '../data/products.js';
 
 let productHTML = '';
@@ -48,7 +48,7 @@ products.forEach((products) => {
                 Added
               </div>
 
-              <button class="add-to-cart-button button-primary js-add-to-cart" data-product-id="${products.id}"> 
+              <button class="add-to-cart-button button-primary js-add-to-cart" data-product-id="${products.id}">  <!--data attribute her so that the code can know which product to e increased whe you click on the add to cart button-->
                 Add to Cart
               </button>
             </div>`
@@ -57,26 +57,31 @@ products.forEach((products) => {
 document.querySelector('.js-product-grid').innerHTML = productHTML;
 
 
+
+
   function updateCartQuantity(){
     let cartQuantity = 0;
 
   cart.forEach((cartItem) => {
     cartQuantity += cartItem.quantity
-    document.querySelector('.cart-quantity').innerHTML = cartQuantity
-     console.log(cartQuantity)
+
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity
+     
   }) 
   
   }
 
 document.querySelectorAll('.js-add-to-cart').forEach((button)=> {
   button.addEventListener('click', () => {
-   // if you console.log(button.dataset) and click on each button it wll show the product name of each product in the console
-  const eachProductid = button.dataset.productId  //productName is actually the class of the button converted camel case initially data-product-id from kerbeb case
+   // if you console.log(button.dataset) and click on each button it wll show the product name of each product in the console 
+  const Productid = button.dataset.productId  //productName is actually the class of the button converted camel case initially data-product-id from kerbeb case
+
+  //note: productId is the data attribute converted from kerbeb to camekl case while productid is the const of the data attribute
 
   //to increase the product in the cart
 
  
- addtocart(eachProductid);
+ addtocart(Productid); //add productid(data attribute which was already converted to camel case)
   updateCartQuantity();
   });
 })

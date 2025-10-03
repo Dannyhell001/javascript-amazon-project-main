@@ -1,22 +1,40 @@
-export const cart = [];
+export const cart = [{
+  
+  productid: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+  quantity: 2
+},
+{
+  productid: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+    
+    quantity:2 //we just need the prduct id here beacause it will automatically get the other details about the product called normalizing of data...correct
+}];
 
 
 
-export function addtocart(eachProductid){
-   let matchingItem = '';
-   let productcount = document.querySelectorAll('.no-of-product')
+export function addtocart(Productid){
+   let matchingItem;
+   //dunno if its same as let matchingItem = ''; but we'll find out soon enough
+
+  
+
+
+   // FIRST LOOP TRO THR CART ITEMS,
+   // THEN, IF ITEM IS MATCHED TO THE DATA ATTRIBUTE
 
   cart.forEach((cartItem) => {
-    if(eachProductid === cartItem.nameofproductid){
+    if(Productid === cartItem.product){ //IF const of the DATA ATTRIBUTE === CARTITEM.the js-product-id i.e  the js data attribute
       matchingItem = cartItem;
     }
-  });
+  }); 
+
   if(matchingItem){
-    matchingItem.quantity ++;
+    matchingItem.quantity +=1;
   } else {
      cart.push({
-    nameofproductid: eachProductid,
+    productId: Productid,
     quantity: 1
-  });
+  }
+  );
   }
 }
+// so technically what we did iin this last bloc of code is that we made sure that if the product hasnt been matched inside the cart we added plus one each time
