@@ -1,17 +1,17 @@
-export const cart = [{
+export let cart = [{
   
-  productid: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+  productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
   quantity: 2
 },
 {
-  productid: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+  productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     
     quantity:2 //we just need the prduct id here beacause it will automatically get the other details about the product called normalizing of data...correct
 }];
 
 
 
-export function addtocart(Productid){
+export function addtocart(ProductId){
    let matchingItem;
    //dunno if its same as let matchingItem = ''; but we'll find out soon enough
 
@@ -22,7 +22,7 @@ export function addtocart(Productid){
    // THEN, IF ITEM IS MATCHED TO THE DATA ATTRIBUTE
 
   cart.forEach((cartItem) => {
-    if(Productid === cartItem.product){ //IF const of the DATA ATTRIBUTE === CARTITEM.the js-product-id i.e  the js data attribute
+    if(ProductId === cartItem.productId){ //IF const of the DATA ATTRIBUTE === CARTITEM.the js-product-id i.e  the js data attribute
       matchingItem = cartItem;
     }
   }); 
@@ -31,7 +31,7 @@ export function addtocart(Productid){
     matchingItem.quantity +=1;
   } else {
      cart.push({
-    productId: Productid,
+    productId: ProductId,
     quantity: 1
   }
   );
@@ -43,11 +43,15 @@ export function removeFromCart(productId){
   const newCart = [];
 
   cart.forEach((cartItem) => {
-    if (cartItem.productid !== productId){
+    if (cartItem.productId !== productId){
       newCart.push(cartItem)
+      
     }
-  });
+    
 
-  cart = newCart;
+  });
+     
+  cart = newCart
+ 
 
 }

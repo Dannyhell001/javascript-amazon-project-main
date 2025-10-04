@@ -14,7 +14,7 @@ cart.forEach((cartItem) => {
   let matchingproduct;
 
   products.forEach((product) => {
-    if(product.id === cartItem.productid){ //note productid is the canstant we got from the data attribute
+    if(product.id === cartItem.productId){ //note productid is the canstant we got from the data attribute
       matchingproduct = product;
     }
   }); 
@@ -23,7 +23,8 @@ cart.forEach((cartItem) => {
 
   cartSummaryhtml += 
   `<div>
-<div class="cart-item-container">
+<div class="cart-item-container 
+js-cart-item-container-${matchingproduct.id}">
         <div class="delivery-date">
           Delivery date: Tuesday, June 21
         </div>
@@ -107,8 +108,11 @@ document.querySelector('.js-order-summary').innerHTML = cartSummaryhtml
 
 document.querySelectorAll('.js-delete-link').forEach((link) => {
   link.addEventListener('click', () => {
-    const productid = link.dataset.productId//  productId is the daa attribute converted to camel case
-    removeFromCart(productid);
+    const productId = link.dataset.productId//  productId is the data attribute converted to camel case
+    removeFromCart(productId);
 
-  })
+    const container = document.querySelector(`.js-cart-item-container-${productId}`);
+    
+    container.remove()
+  });
 })
