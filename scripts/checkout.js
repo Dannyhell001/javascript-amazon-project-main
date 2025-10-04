@@ -5,7 +5,12 @@ import { products } from '../data/products.js'
 import { formatCurrency } from './utils/money.js';
 
 
-  let cartSummaryhtml ='';
+
+
+
+
+
+  let cartSummaryhtml;
 
 
 cart.forEach((cartItem) => {
@@ -111,7 +116,7 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
     const productId = link.dataset.productId//  productId is the data attribute converted to camel case
     removeFromCart(productId);
 
-    const container = document.querySelector(`.js-cart-item-container-${productId}`);
+    let container = document.querySelector(`.js-cart-item-container-${productId}`);
     
     container.remove()
   });

@@ -1,6 +1,11 @@
-export let cart = [{
-  
+export let cart = JSON.parse(localStorage.getItem('cart'));
+
+if(!cart){
+
+
+[{
   productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+
   quantity: 2
 },
 {
@@ -8,6 +13,15 @@ export let cart = [{
     
     quantity:2 //we just need the prduct id here beacause it will automatically get the other details about the product called normalizing of data...correct
 }];
+
+}
+
+  
+
+function saveToStorage(){
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
 
 
 
@@ -36,6 +50,7 @@ export function addtocart(ProductId){
   }
   );
   }
+  saveToStorage();
 }
 // so technically what we did iin this last bloc of code is that we made sure that if the product has'nt been matched inside the cart we added plus one each time
 
@@ -52,6 +67,9 @@ export function removeFromCart(productId){
   });
      
   cart = newCart
- 
+  saveToStorage();
+
+
+           
 
 }

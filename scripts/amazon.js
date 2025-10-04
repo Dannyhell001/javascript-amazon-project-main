@@ -66,10 +66,11 @@ document.querySelector('.js-product-grid').innerHTML = productHTML;
   cart.forEach((cartItem) => {
     cartQuantity += cartItem.quantity
 
-    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity
      
-  }) 
-  
+  })    
+
+      document.querySelector('.js-cart-quantity').innerHTML = cartQuantity
+
   }
 
 document.querySelectorAll('.js-add-to-cart').forEach((button)=> {
