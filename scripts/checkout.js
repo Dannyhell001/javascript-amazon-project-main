@@ -1,4 +1,4 @@
-import { cart, removeFromCart } from '../data/cart.js'
+import { cart, removeFromCart, updateDeliveryOption } from '../data/cart.js'
 
 import { products } from '../data/products.js'
 
@@ -6,7 +6,7 @@ import { formatCurrency } from './utils/money.js'; //named export(can exportn mu
 
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 
-import {} from '../data/deliveryOptions.js';
+
 
 import { deliveryOption } from '../data/deliveryOptions.js'; 
 
@@ -41,8 +41,6 @@ cart.forEach((cartItem) => {
     const deliveryDate = today.add(deliveryOptions.deliveryDate, 'days');
     const dateString = deliveryDate.format('dddd, MMMM D');
   
-
-
   cartSummaryhtml += 
   `<div>
 <div class="cart-item-container 
@@ -105,7 +103,7 @@ function deliveryOptionHTML(matchingproduct, cartItem){
 
     html +=
   `
-    <div class="delivery-option">
+    <div class="delivery-option js-delivery-buttton" data-product-id="${matchingproduct.id}" data-delivery-option-id="${deliveryOption.id}">
               <input type="radio"
               ${isChecked ?  'checked' : ''}
                 class="delivery-option-input"
@@ -119,7 +117,6 @@ function deliveryOptionHTML(matchingproduct, cartItem){
                 </div>
               </div>
             </div>
-
         `
   });
   return html
@@ -137,4 +134,11 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
     container.remove()
 
   });
+})
+
+document.querySelectorAll('.js-delivery-option').forEach((element) => {
+  element.addEventListener('cick', () => {
+    const {productId, deliveryOptionId} = element.dataset;
+    updateDeliveryOption(productId, deliveryOptionId);
+  })
 })

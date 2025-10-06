@@ -17,6 +17,7 @@ export let cart = JSON.parse(localStorage.getItem('cart')) ||
 
 
 
+
   
 
 function saveToStorage(){
@@ -29,9 +30,6 @@ function saveToStorage(){
 export function addtocart(ProductId){
    let matchingItem;
    //dunno if its same as let matchingItem = ''; but we'll find out soon enough
-
-  
-
 
    // FIRST LOOP TRO THR CART ITEMS,
    // THEN, IF ITEM IS MATCHED TO THE DATA ATTRIBUTE
@@ -54,7 +52,6 @@ export function addtocart(ProductId){
   }
   saveToStorage();
 
-
 }
 // so technically what we did iin this last bloc of code is that we made sure that if the product has'nt been matched inside the cart we added plus one each time
 
@@ -72,8 +69,20 @@ export function removeFromCart(productId){
      
   cart = newCart
   saveToStorage();
+}
+
+export function updateDeliveryOption(productId, deliveryOptionId){
+  let matchingItem;
+
+cart.forEach((cartItem) => {
+  if(productId === cartItem.productId){
+  matchingItem = cartItem;
+  }
+});
+
+  matchingItem.deliveryOptionId = deliveryOptionId;
 
 
-           
+  saveToStorage();
 
 }
