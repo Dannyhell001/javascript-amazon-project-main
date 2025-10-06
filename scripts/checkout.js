@@ -26,6 +26,20 @@ cart.forEach((cartItem) => {
       matchingproduct = product;
     }
   }); 
+
+  const deliveryOptionId = cartItem.deliveryOptionId;
+
+  let deliveryOptions;
+
+  deliveryOption.forEach((option) => {
+    if (option.id === deliveryOptionId){
+      deliveryOptions = option;
+    }
+  })
+
+      const today = dayjs()
+    const deliveryDate = today.add(deliveryOptions.deliveryDate, 'days');
+    const dateString = deliveryDate.format('dddd, MMMM D');
   
 
 
@@ -34,7 +48,7 @@ cart.forEach((cartItem) => {
 <div class="cart-item-container 
 js-cart-item-container-${matchingproduct.id}">
         <div class="delivery-date">
-          Delivery date: Tuesday, June 21
+          Delivery date: ${dateString}
         </div>
 
         <div class="cart-item-details-grid">
@@ -65,7 +79,7 @@ js-cart-item-container-${matchingproduct.id}">
             <div class="delivery-options-title">
               Choose a delivery option:
             </div>
-            ${deliveryOptionHTML(matchingproduct)}
+            ${deliveryOptionHTML(matchingproduct, cartItem)}
           </div>
         </div>
       </div>
@@ -73,7 +87,7 @@ js-cart-item-container-${matchingproduct.id}">
  
 });
 
-function deliveryOptionHTML(matchingproduct){
+function deliveryOptionHTML(matchingproduct, cartItem){
 
   let html = '';
   deliveryOption.forEach((deliveryOption) => {
@@ -87,13 +101,13 @@ function deliveryOptionHTML(matchingproduct){
     : `${formatCurrency(deliveryOption.priceCents)}-`;
     //tenary operation if the first part is true the value is true the value is equal to the questio mark and if is false the value is equal to the colon :
 
-   
+    const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
 
     html +=
   `
     <div class="delivery-option">
               <input type="radio"
-              checked
+              ${isChecked ?  'checked' : ''}
                 class="delivery-option-input"
                 name="delivery-option-${matchingproduct.id}">
               <div>
