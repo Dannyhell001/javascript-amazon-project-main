@@ -2,13 +2,7 @@ import { cart, removeFromCart } from '../data/cart.js'
 
 import { products } from '../data/products.js'
 
-import { formatCurrency } from './utils/money.js';
-
-
-
-
-
-
+import { formatCurrency } from './utils/money.js'; //named export(can exportn mulitiple constants,variables and function) uses the curly bracket
 
   let cartSummaryhtml;
 
@@ -119,5 +113,6 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
     let container = document.querySelector(`.js-cart-item-container-${productId}`);
     
     container.remove()
+
   });
 })
