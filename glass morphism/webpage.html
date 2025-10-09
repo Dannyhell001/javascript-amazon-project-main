@@ -17,13 +17,81 @@
 
     <input placeholder="enter a three digit here" class="digit-001" >
     
-    <button class="prime-done-btn">Done</button>
+    <button class="done-btn">Done</button>
 
     <div class="js-result"></div>
 
   
     <script>
      
+
+     
+      function checkForInput(value){
+        if(!value){
+          alert(`pls enter a number`)
+          return false;
+        } return true;
+      }
+
+
+     const input001 = document.querySelector('.digit-001')
+     const btn001 = document.querySelector('.done-btn');
+     const line001 = document.querySelector('.js-result');
+
+     btn001.addEventListener('click', () => {
+      if(!checkForInput(input001.value)) return
+
+      const block001 = document.createElement('div');
+      block001.innerHTML = `<p>
+        <input class="input002">
+        hello there! 001
+        <button class="btn002">done</button>
+        <div class="line002"></div>
+        </p>`
+
+        line001.appendChild(block001)
+
+        const input002 = block001.querySelector('.input002');
+        const btn002 = block001.querySelector('.btn002');
+        const line002 = block001.querySelector('.line002')
+
+        
+
+        btn002.addEventListener('click', () => {
+          if(!checkForInput(input002.value)) return;
+          const block002 = document.createElement('div');
+          block002.innerHTML =`<p>
+            hello there 002
+            <input class="input003">
+            <button class="btn003">Done</button>
+
+            <div class="line003"></div>
+            </p>`
+
+            line002.appendChild(block002)
+
+            const input003= document.querySelector('.input003');
+            const btn003 = document.querySelector('.btn003');
+            const line003 = document.querySelector('.line003')
+
+            btn003.addEventListener('click', () => {
+              if(!checkForInput(input003.value)) return;
+
+              const block003 = document.createElement('div');
+              block003.innerHTML = `<p>
+                hello there!
+                <input class='s'>
+                <button> done</button></p>`
+
+                line003.appendChild(block003)
+            })
+        } )
+
+
+
+
+
+     })
      
 
 

@@ -13,8 +13,6 @@ import { deliveryOption } from '../data/deliveryOptions.js';
 
 function renderOrderSummary(){
 
-
-
   let cartSummaryhtml;
 
 
@@ -40,8 +38,8 @@ cart.forEach((cartItem) => {
   })
 
       const today = dayjs()
-    const deliveryDate = today.add(deliveryOptions.deliveryDate, 'days');
-    const dateString = deliveryDate.format('dddd, MMMM D');
+    let deliveryDate = today.add(deliveryOptions.deliveryDate, 'days');
+    let  dateString = deliveryDate.format('dddd, MMMM D');
   
   cartSummaryhtml += 
   `<div>
@@ -142,7 +140,6 @@ document.querySelectorAll('.js-delivery-option').forEach((element) => {
   element.addEventListener('cick', () => {
     const {productId, deliveryOptionId} = element.dataset;
     updateDeliveryOption(productId, deliveryOptionId);
-    
     renderOrderSummary();
 
   })
