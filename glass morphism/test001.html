@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mathemagic Interactive</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .magic-line {
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    button { margin-left: 5px; }
+  </style>
+</head>
+<body>
+
+  <h2>Mathemagic!</h2>
+  <input type="number" class="js-number" placeholder="Enter a number">
+  <button class="js-done-btn">Done</button>
+
+  <div class="js-result"></div>
+
+  <script>
+    const doneBtn = document.querySelector('.js-done-btn');
+    const resultDiv = document.querySelector('.js-result');
+
+    doneBtn.addEventListener('click', () => {
+      const number = document.querySelector('.js-number').value;
+      if (!number) return alert('Please enter a number!');
+
+      // Create a new "interactive" block
+      const block = document.createElement('div');
+      block.classList.add('magic-line'); //class for styling
+      block.innerHTML = `
+        <p>You entered: ${number}</p>
+        <button class="double-btn">×2</button>
+        <button class="square-btn">x²</button>
+        <button class="delete-btn">🗑 Delete</button>
+        <p class="result-line"></p>
+      `;
+
+      // Add block to page
+      resultDiv.appendChild(block);
+
+      // Attach functionality
+      const resultLine = block.querySelector('.result-line');
+
+      block.querySelector('.double-btn').addEventListener('click', () => {
+        resultLine.textContent = `Result: ${number * 2}`;
+      });
+
+      block.querySelector('.square-btn').addEventListener('click', () => {
+        resultLine.textContent = `Result: ${number ** 2}`;
+      });
+
+      block.querySelector('.delete-btn').addEventListener('click', () => {
+        block.remove();
+      });
+
+      // Clear input for next
+      document.querySelector('.js-number').value = '';
+    });
+  </script>
+
+</body>
+</html>

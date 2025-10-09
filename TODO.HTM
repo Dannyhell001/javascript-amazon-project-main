@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <title>rps</title>
+  <head><h3>my rps webpage</h3></head>
+  <body>
+
+    <button  class="js-rock">Rock</button>
+
+    <button class="js-paper">Paper</button>
+
+    <button class="js-scissors">Scissors</button>
+
+
+    <p class="js-result"></p>
+
+
+    <script>
+
+      let computerMove = '';
+      function getComputerMove(){
+        let randomNumber = Math.random()
+        if(randomNumber >= 0 && randomNumber <= 1/3){
+          computerMove = 'rock'
+        } else if(randomNumber > 1/3 && randomNumber <= 2/3){
+          computerMove = 'paper'
+        } else if(randomNumber >= 2/3 && randomNumber <= 1){
+          computerMove = 'scissors'
+        }
+      }
+
+    function DisplayResult(userMove){
+      let result = '';
+      if(userMove === 'rock'){
+
+        if(computerMove === 'rock'){
+          result = 'draw'
+        } else if(computerMove === 'paper'){
+          result = 'you lose'
+        } else if(computerMove === 'scissors'){
+          result = 'you win'
+        }
+
+      } else if(userMove === 'paper'){
+
+         if(computerMove === 'rock'){
+          result = 'you win'
+        } else if(computerMove === 'paper'){
+          result = 'draw'
+        } else if(computerMove === 'scissors'){
+          result = 'you lose'
+        }
+
+      } else if(userMove === 'scissors'){
+
+         if(computerMove === 'rock'){
+          result = 'you win'
+        } else if(computerMove === 'paper'){
+          result = 'you lose'
+        } else if(computerMove === 'scissors'){
+          result = 'draw'
+        }
+      } 
+
+      document.querySelector('.js-result').innerHTML = `you: ${userMove} computer:${computerMove} 
+      result: ${result}`
+
+    }
+
+
+    document.querySelector('.js-rock').addEventListener('click', () => {
+      getComputerMove()
+      DisplayResult('rock')
+    })
+
+     document.querySelector('.js-paper').addEventListener('click', () => {
+      getComputerMove()
+      DisplayResult('paper')
+    })
+
+     document.querySelector('.js-scissors').addEventListener('click', () => {
+      getComputerMove()
+      DisplayResult('scissors')
+    })
+
+    
+
+    
+
+    
+      
+
+
+    </script>
+  </body>
+</html>

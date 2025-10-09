@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Test</title>
+</head>
+<body>
+  <h2>Login Page</h2>
+
+  <input type="text" placeholder="Username" class="js-user-name"><br><br>
+  <input type="password" placeholder="Password" class="js-password"><br><br>
+  <button class="js-login-btn">Login</button>
+
+  <p class="js-message"></p>
+
+  <script>
+    function userLogin() {
+      const username = document.querySelector('.js-user-name').value;
+      const password = document.querySelector('.js-password').value;
+      const message = document.querySelector('.js-message');
+
+      const correctUsername = "Niel_voss";
+      const correctPassword = "12345678";
+
+      if (username === correctUsername && password === correctPassword) {
+        message.textContent = "✅ Login successful! Welcome, " + username + "!";
+        
+        // Example: redirect to another page if you want
+        // window.location.href = "home.html";
+      } else {
+        message.textContent = "❌ Incorrect username or password.";
+      }
+    }
+
+    document.querySelector('.js-login-btn').addEventListener('click', userLogin);
+  </script>
+</body>
+</html>

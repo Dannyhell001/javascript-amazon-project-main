@@ -10,7 +10,9 @@ import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 
 import { deliveryOption } from '../data/deliveryOptions.js'; 
 
-console.log(dayjs())
+
+function renderOrderSummary(){
+
 
 
   let cartSummaryhtml;
@@ -103,7 +105,7 @@ function deliveryOptionHTML(matchingproduct, cartItem){
 
     html +=
   `
-    <div class="delivery-option js-delivery-buttton" data-product-id="${matchingproduct.id}" data-delivery-option-id="${deliveryOption.id}">
+    <div class="delivery-option js-delivery-option" data-product-id="${matchingproduct.id}" data-delivery-option-id="${deliveryOption.id}">
               <input type="radio"
               ${isChecked ?  'checked' : ''}
                 class="delivery-option-input"
@@ -129,9 +131,9 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
     const productId = link.dataset.productId//  productId is the data attribute converted to camel case
     removeFromCart(productId);
 
-    let container = document.querySelector(`.js-cart-item-container-${productId}`);
+   const container = document.querySelector(`.js-cart-item-container-${productId}`);
     
-    container.remove()
+    container.remove();
 
   });
 })
@@ -140,5 +142,11 @@ document.querySelectorAll('.js-delivery-option').forEach((element) => {
   element.addEventListener('cick', () => {
     const {productId, deliveryOptionId} = element.dataset;
     updateDeliveryOption(productId, deliveryOptionId);
+    
+    renderOrderSummary();
+
   })
 })
+}
+
+renderOrderSummary();
