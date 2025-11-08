@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Amazon Clone</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #EAEDED;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #131921;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      color: #FF9900;
+      font-size: 24px;
+    }
+
+    .cart-icon {
+      background-color: #FF9900;
+      color: black;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Product Grid */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .product {
+      background-color: white;
+      border-radius: 6px;
+      padding: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .product:hover {
+      transform: scale(1.03);
+    }
+
+    .product img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+    }
+
+    .product h3 {
+      font-size: 16px;
+    }
+
+    .product button {
+      background-color: #FFD814;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 5px;
+      font-weight: bold;
+    }
+
+    .product button:hover {
+      background-color: #F7CA00;
+    }
+
+    /* Cart Summary */
+    .cart-summary {
+      background-color: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .cart-summary h2 {
+      margin-top: 0;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ccc;
+      padding: 10px 0;
+    }
+
+    .cart-item img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .quantity-controls button {
+      background-color: #FF9900;
+      border: none;
+      color: white;
+      width: 25px;
+      height: 25px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .total {
+      font-size: 18px;
+      font-weight: bold;
+      text-align: right;
+      margin-top: 15px;
+    }
+
+    /* Action buttons */
+    .cart-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .cart-actions button {
+      padding: 10px 15px;
+      font-weight: bold;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .clear-btn {
+      background-color: #e53935;
+      color: white;
+    }
+
+    .clear-btn:hover {
+      background-color: #c62828;
+    }
+
+    .checkout-btn {
+      background-color: #FFD814;
+    }
+
+    .checkout-btn:hover {
+      background-color: #F7CA00;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <h1>Amazon Clone</h1>
+    <div class="cart-icon">Cart (<span id="cart-count">0</span>)</div>
+  </div>
+
+  <div class="products" id="product-list"></div>
+
+  <div class="cart-summary" id="cart-summary">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <div class="total">Total: $<span id="cart-total">0.00</span></div>
+    <div class="cart-actions">
+      <button class="clear-btn" onclick="clearCart()">Remove All</button>
+      <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    // Product data
+    const products = [
+      { id: 1, name: "Wireless Headphones", price: 39.99, image: "https://m.media-amazon.com/images/I/61CGHv6kmWL._AC_UL320_.jpg" },
+      { id: 2, name: "Bluetooth Speaker", price: 24.50, image: "https://m.media-amazon.com/images/I/71KCRcbRbyL._AC_UL320_.jpg" },
+      { id: 3, name: "Smart Watch", price: 54.00, image: "https://m.media-amazon.com/images/I/71a8M+vF2-L._AC_UL320_.jpg" },
+      { id: 4, name: "Laptop Backpack", price: 29.99, image: "https://m.media-amazon.com/images/I/81p7lKYVxBL.AC_UL320.jpg" },
+      { id: 5, name: "USB-C Charger", price: 14.25, image: "https://m.media-amazon.com/images/I/61PzM+FAmUL.AC_UL320.jpg" }
+    ];
+
+    let cart = [];
+
+    const productList = document.getElementById("product-list");
+    const cartItems = document.getElementById("cart-items");
+    const cartCount = document.getElementById("cart-count");
+    const cartTotal = document.getElementById("cart-total");
+
+    // Display products
+    function showProducts() {
+      products.forEach(product => {
+        const div = document.createElement("div");
+        div.classList.add("product");
+        div.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <h3>${product.name}</h3>
+          <p>$${product.price.toFixed(2)}</p>
+          <button onclick="addToCart(${product.id})">Add to Cart</button>
+        `;
+        productList.appendChild(div);
+      });
+    }
+
+    // Add to cart
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+
+      updateCart();
+    }
+
+    // Update cart display
+    function updateCart() {
+      cartItems.innerHTML = "";
+      let total = 0;
+      let count = 0;
+
+      cart.forEach(item => {
+        total += item.price * item.quantity;
+        count += item.quantity;
+
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <span>${item.name}</span>
+          <div class="quantity-controls">
+            <button onclick="changeQuantity(${item.id}, -1)">-</button>
+            <span>${item.quantity}</span>
+            <button onclick="changeQuantity(${item.id}, 1)">+</button>
+          </div>
+          <span>$${(item.price * item.quantity).toFixed(2)}</span>
+        `;
+        cartItems.appendChild(div);
+      });
+
+      cartCount.textContent = count;
+      cartTotal.textContent = total.toFixed(2);
+    }
+
+    // Change quantity
+    function changeQuantity(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+
+      updateCart();
+    }
+
+    // Clear entire cart
+    function clearCart() {
+      if (cart.length === 0) return alert("Your cart is already empty!");
+      if (confirm("Are you sure you want to remove all items?")) {
+        cart = [];
+        updateCart();
+      }
+    }
+
+    // Fake checkout
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty. Add some items first!");
+        return;
+      }
+      alert("Thank you for shopping! Your total is $" + cartTotal.textContent);
+      cart = [];
+      updateCart();
+    }
+
+    // Initialize
+    showProducts();
+  </script>
+</body>
+</html>

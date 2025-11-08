@@ -1,6 +1,6 @@
-import {cart, addtocart} from '../data/cart.js'; //imported the cart arr and the addtocart() function
-import { products } from '../data/products.js';
-import { formatCurrency } from './utils/money.js';
+import {cart, addtocart} from '../../data/cart.js'; //imported the cart arr and the addtocart() function
+import { products } from '../../data/products.js';
+import { formatCurrency } from './money.js';
 
 let productHTML = '';
 

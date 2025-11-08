@@ -1,17 +1,17 @@
-import { cart, removeFromCart, updateDeliveryOption } from '../data/cart.js'
+import { cart, removeFromCart, updateDeliveryOption } from '../../data/cart.js'
 
-import { products } from '../data/products.js'
+import { products } from '../../data/products.js'
 
-import { formatCurrency } from './utils/money.js'; //named export(can exportn mulitiple constants,variables and function) uses the curly bracket
+import { formatCurrency } from '../utils/money.js'; //named export(can exportn mulitiple constants,variables and function) uses the curly bracket
 
 import dayjs from 'https://unpkg.com/dayjs@1.11.10/esm/index.js';
 
 
 
-import { deliveryOption } from '../data/deliveryOptions.js'; 
+import { deliveryOption } from '../../data/deliveryOptions.js'; 
 
 
-function renderOrderSummary(){
+ export function renderOrderSummary(){
 
   let cartSummaryhtml;
 
@@ -141,9 +141,7 @@ document.querySelectorAll('.js-delivery-option').forEach((element) => {
     const {productId, deliveryOptionId} = element.dataset;
     updateDeliveryOption(productId, deliveryOptionId);
     renderOrderSummary();
-
   })
 })
 }
 
-renderOrderSummary();

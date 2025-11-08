@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    Todo list
+  </head>
+  <body>
+
+    <input placeholder="enter list here" class="js-input">
+
+    <input type="date" class="js-date">
+
+    <button class="add-btn">Add</button>
+
+    <div class="js-display"></div>
+
+    <script>
+
+      const todoList = [];
+
+
+      function renderOutput(){ 
+        
+       let output = ''
+        todoList.forEach((listObject, i) => {
+          const {name, date} = listObject
+          const htmlCode = `<p>${name} ${date} <button class="delete">Delete</button></p>`
+          output += htmlCode
+           document.querySelector('.js-display').innerHTML = output;
+
+           document.querySelectorAll('.delete').forEach((button) => {
+            button.addEventListener('click', () => {
+              todoList.splice(i, 1)
+              renderOutput()
+            } )
+
+           })
+       
+        })
+      }    
+
+      function getInput(){
+        const input = document.querySelector('.js-input')
+        const inputPrime = input.value;
+
+        const date = document.querySelector('.js-date')
+        const datePrime = date.value;
+
+
+        todoList.push({
+          name: inputPrime,
+          date: datePrime
+        })
+
+        console.log(todoList)
+        renderOutput()
+      }
+
+      document.querySelector('.add-btn').addEventListener('click',  () =>  getInput())
+    </script>
+  </body>

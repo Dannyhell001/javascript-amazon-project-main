@@ -2,8 +2,10 @@
     const resultDiv = document.querySelector('.js-result');
     const done = document.querySelector('.prime-done-btn');
 
-    function checkForValues(value) {
-      if (!value) {
+    
+
+    function checkForValues(something) {
+      if (!something) {
         alert(`Please enter a number`);
         return false;
       }

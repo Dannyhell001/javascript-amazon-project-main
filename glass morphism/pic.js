@@ -1,20 +1,38 @@
 
-function getDetails() {
-  const input = document.querySelector('.js-input').value;
-  const userName = document.querySelector('.js-username').value;
+  const modal = document.querySelector('.js-pop')
+  const loginbtn = document.querySelector('.js-login-btn')
 
+
+  
   const password = '1234';
   const userName001 = 'Niel_voss';
 
-  if (input === password && userName === userName001) {
-    console.log('Welcome!');
-    window.location.href="webpage002.html";
+
+   function getDetails() {
+
+      const input = document.querySelector('.js-input').value;
+       const userName = document.querySelector('.js-username').value;
+   
+    if (input === password && userName === userName001) {
+      console.log('hey there!')
+    
   } else if (input !== password || userName !== userName001) {
-    console.log('Wrong password or username!');
-  }
+  console.log('wrong!')
+
+    const block = document.createElement('div')
+    block.innerHTML = `<p>
+        <div class="js-pop">
+          <div id="modal" popover="auto" class="glass-container">
+            <h2>wrong password!</h2>
+            <button popovertarget="modal" class="login-btn">close</button>
+          </div>
+    </div>
+    </p>`
+    modal.appendChild(block)
+      }
 }
 
-document.querySelector('.js-login-btn').addEventListener('click', getDetails);
+loginbtn.addEventListener('click', getDetails);
 
 
       
